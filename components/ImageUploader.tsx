@@ -17,13 +17,15 @@ interface ImageUploaderProps {
   onCropApply?: (croppedImageUrl: string) => void;
   aspect?: number;
   accept?: string;
+  /** Off when several uploaders share a page, or one paste fills them all. */
+  paste?: boolean;
   lang: Language;
 }
 
 const ImageUploader = ({
   title, hint, image, onUpload, onClear,
   rotation = 0, onRotate, onCropApply, aspect,
-  accept = 'image/*', lang,
+  accept = 'image/*', paste = true, lang,
 }: ImageUploaderProps) => {
   const t = TRANSLATIONS[lang];
   const [isCropping, setIsCropping] = useState(false);
@@ -40,7 +42,7 @@ const ImageUploader = ({
 
   // Paste straight from a screenshot — how most people get a signature scan.
   useEffect(() => {
-    if (image) return;
+    if (image || !paste) return;
     const onPaste = (e: ClipboardEvent) => {
       const item = Array.from(e.clipboardData?.items || []).find(i => i.type.startsWith('image/'));
       const file = item?.getAsFile();
@@ -48,7 +50,7 @@ const ImageUploader = ({
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
-  }, [image, onUpload]);
+  }, [image, onUpload, paste]);
 
   const applyCrop = async () => {
     if (imgRef.current && completedCrop && onCropApply) {

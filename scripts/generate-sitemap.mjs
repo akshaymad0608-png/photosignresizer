@@ -126,6 +126,13 @@ const routes = [
   { path: '/contact', changefreq: 'monthly', priority: '0.6', from: [...SHELL, 'pages/static/Contact.tsx'] },
   { path: '/privacy', changefreq: 'monthly', priority: '0.5', from: [...SHELL, 'pages/static/Privacy.tsx'] },
   { path: '/terms', changefreq: 'monthly', priority: '0.5', from: [...SHELL, 'pages/static/Terms.tsx'] },
+  // Form helpers: one hand-written React page each, listed in data/smartTools.ts.
+  ...[...read('data/smartTools.ts').matchAll(/^ {4}path: '([^']+)'/gm)].map((m) => ({
+    path: m[1],
+    changefreq: m[1] === '/exam-form-dates' ? 'weekly' : 'monthly',
+    priority: '0.8',
+    from: [...SHELL, 'data/smartTools.ts', 'pages/smart', ...(m[1] === '/exam-form-dates' ? ['data/examDates.ts'] : [])],
+  })),
   ...guideHrefs.map((href) => ({
     path: href,
     changefreq: 'monthly',

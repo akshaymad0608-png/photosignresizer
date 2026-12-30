@@ -9,6 +9,13 @@ PhotoResizer (https://photoresizer.click/) is a free, browser-based web app for 
 - [Signature Resizer](https://photoresizer.click/signature-resizer.html): Free online signature resizer for government exam forms. Reduce your signature to 10 KB or 20 KB in JPEG with the exact pixel size — no sign-up, works on mobile.
 - [Free Online Photo Resizer](https://photoresizer.click/free-online-photo-resizer.html): Free online photo resizer to reduce image size to 20 KB, 50 KB or 100 KB and set exact pixel dimensions. No sign-up, no watermark, works in your browser on mobile.
 
+## Form helpers
+- [My form kit](https://photoresizer.click/my-form-kit): Save your photo and signature on this device and make files for any exam in one tap.
+- [Certificate to PDF in KB](https://photoresizer.click/certificate-to-pdf): Turn marksheet or certificate photos, or a big PDF, into one PDF of 50 to 300 KB.
+- [UPSC triple signature maker](https://photoresizer.click/triple-signature-maker): Join three signatures, one below the other, into the single JPG that UPSC asks for.
+- [Photo and signature checker](https://photoresizer.click/photo-checker): Check a file you already have and see which exam forms it fits, before you upload it.
+- [Exam form dates 2027](https://photoresizer.click/exam-form-dates): Opening and last dates from official notices, with a reminder for your calendar.
+
 ## Exam size guides
 - [SSC Photo & Signature Size](https://photoresizer.click/ssc-photo-signature-size.html): SSC photo and signature size: the photo is captured live on the form, only the signature is uploaded (JPEG, 10-20 KB, about 6 x 2 cm for GD). Resize free.
 - [UPSC Photo & Signature Size](https://photoresizer.click/upsc-photo-signature-size.html): photo 20–200 KB, triple signature 20–100 KB at 350–500 px, from UPSC's upload instructions.
@@ -36,7 +43,7 @@ PhotoResizer (https://photoresizer.click/) is a free, browser-based web app for 
 - Home / resizer app: https://photoresizer.click/
 - FAQ: https://photoresizer.click/faq
 
-_Last updated: 2026-08-01. Full data version: https://photoresizer.click/llms-full.txt_
+_Last updated: 2026-12-31. Full data version: https://photoresizer.click/llms-full.txt_
 
 ---
 

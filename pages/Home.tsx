@@ -20,6 +20,8 @@ import ImageControls from '../components/ImageControls';
 import ResultCard from '../components/ResultCard';
 import ExtraOutputs from '../components/ExtraOutputs';
 import RecentHistory from '../components/RecentHistory';
+import KitBar from '../components/KitBar';
+import FormToolsSection from '../components/sections/FormToolsSection';
 import FloatingShare from '../components/FloatingShare';
 import InstallBanner from '../components/InstallBanner';
 import UpdatesMarquee from '../components/sections/UpdatesMarquee';
@@ -367,6 +369,18 @@ export default function Home() {
                     )}
                   </div>
 
+                  <KitBar
+                    lang={lang}
+                    examId={selectedExam.id}
+                    photo={{ url: photoOriginal, rotation: photoRotation }}
+                    sign={{ url: signOriginal, rotation: signRotation }}
+                    done={!!(photoProcessed || signProcessed)}
+                    onLoad={(photo, sign) => {
+                      if (photo) { setPhotoOriginal(photo); setPhotoRotation(0); }
+                      if (sign) { setSignOriginal(sign); setSignRotation(0); }
+                    }}
+                  />
+
                   {/* Photograph */}
                   <section className="card p-4 sm:p-5">
                     <div className="grid md:grid-cols-2 gap-5 md:gap-7">
@@ -537,6 +551,8 @@ export default function Home() {
           </>
         )}
 
+        {activeTab === 'home' && <FormToolsSection lang={lang} />}
+
         <React.Suspense fallback={<div className="h-72 animate-pulse" />}>
           {activeTab === 'links' && <div className="shell mt-8"><MajorExamsLinksSection /></div>}
           {activeTab === 'home' && <PopularToolsSection />}
@@ -606,7 +622,7 @@ export default function Home() {
 
       <InstallBanner />
       <FloatingShare />
-      <MobileBottomNav lang={lang} activeTab={activeTab} setActiveTab={handleTabChange} />
+      <MobileBottomNav lang={lang} />
     </div>
     </>
   );

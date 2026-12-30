@@ -1,42 +1,35 @@
 import React from 'react';
-import { Home, Link as LinkIcon, BookOpen, Wrench } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { CalendarDays, Crop, FolderHeart, Wrench } from 'lucide-react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../constants';
 
-interface MobileBottomNavProps {
-  lang: Language;
-  activeTab: string;
-  setActiveTab: (tab: 'home' | 'faq' | 'blog' | 'tools' | 'links') => void;
-}
-
-const MobileBottomNav = ({ lang, activeTab, setActiveTab }: MobileBottomNavProps) => {
+const MobileBottomNav = ({ lang = 'en' }: { lang?: Language }) => {
   const t = TRANSLATIONS[lang];
+  const { pathname } = useLocation();
   const tabs = [
-    { id: 'home', icon: Home, label: t.navResize },
-    { id: 'tools', icon: Wrench, label: t.navTools },
-    { id: 'links', icon: LinkIcon, label: t.navLinks },
-    { id: 'blog', icon: BookOpen, label: t.navGuide },
-  ] as const;
+    { to: '/', icon: Crop, label: t.navResize },
+    { to: '/my-form-kit', icon: FolderHeart, label: t.navKit },
+    { to: '/exam-form-dates', icon: CalendarDays, label: t.navDates },
+    { to: '/#form-tools', icon: Wrench, label: t.navTools },
+  ];
 
   return (
-    <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-card/95 backdrop-blur-md border-t border-rule z-50 pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Quick links" className="lg:hidden fixed bottom-0 inset-x-0 bg-card/95 backdrop-blur-md border-t border-rule z-50 pb-[env(safe-area-inset-bottom)]">
       <div className="flex justify-around items-stretch">
-        {tabs.map(tab => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
+        {tabs.map(({ to, icon: Icon, label }) => {
+          const isActive = pathname === to;
           return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+            <Link
+              key={to}
+              to={to}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex flex-col items-center gap-1 flex-1 py-2.5 transition-colors ${
- isActive ? 'text-signal' : 'text-muted'
- }`}
+              className={`relative flex flex-col items-center gap-1 flex-1 py-2.5 transition-colors ${isActive ? 'text-signal' : 'text-muted'}`}
             >
               {isActive && <span className="absolute top-0 inset-x-5 h-0.5 bg-signal" />}
               <Icon size={19} strokeWidth={isActive ? 2.4 : 1.8} />
-              <span className="text-[10px] font-medium">{tab.label}</span>
-            </button>
+              <span className="text-[10px] font-medium">{label}</span>
+            </Link>
           );
         })}
       </div>
