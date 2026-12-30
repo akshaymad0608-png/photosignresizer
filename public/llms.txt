@@ -11,7 +11,11 @@ PhotoResizer (https://photoresizer.click/) is a free, browser-based web app for 
 
 ## Exam size guides
 - [SSC Photo & Signature Size](https://photoresizer.click/ssc-photo-signature-size.html): SSC photo and signature size: the photo is captured live on the form, only the signature is uploaded (JPEG, 10-20 KB, about 6 x 2 cm for GD). Resize free.
-- [UPSC Photo & Signature Size](https://photoresizer.click/upsc-photo-signature-size.html): UPSC photo and signature size for the Civil Services and other UPSC forms — dimensions, KB limits and format. Resize your photo and signature free and correctly.
+- [UPSC Photo & Signature Size](https://photoresizer.click/upsc-photo-signature-size.html): photo 20–200 KB, triple signature 20–100 KB at 350–500 px, from UPSC's upload instructions.
+- [NDA & CDS Photo & Signature Size](https://photoresizer.click/nda-cds-photo-signature-size.html): the UPSC limits plus 2027 form and exam dates.
+- [JEE Main Photo & Signature Size](https://photoresizer.click/jee-main-photo-signature-size.html): photo 10–200 KB, signature 10–100 KB, from the 2027 bulletin.
+- [NEET Photo & Signature Size](https://photoresizer.click/neet-photo-signature-size.html): photo 10–200 KB, signature 10–100 KB, finger impressions 10–200 KB, from the 2026 bulletin.
+- [CUET Photo & Signature Size](https://photoresizer.click/cuet-photo-signature-size.html): photo 10–200 KB, signature 10–50 KB, from the 2026 bulletin.
 - [IBPS & SBI Photo Size](https://photoresizer.click/ibps-photo-signature-size.html): IBPS and SBI photo and signature size for PO, Clerk and RRB bank exam forms — dimensions, KB limits and format. Resize your photo and signature free online.
 - [RRB Photo & Signature Size](https://photoresizer.click/rrb-photo-signature-size.html): RRB photo and signature size for NTPC, Group D and ALP railway forms — dimensions, KB limits and JPEG format. Resize your photo and signature free online.
 

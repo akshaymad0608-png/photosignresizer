@@ -87,6 +87,11 @@ export default function Home() {
 
   /* ---------------- Exam ---------------- */
   const [selectedExam, setSelectedExam] = useState<ExamRequirement>(() => {
+    // Guide pages link here as /?exam=<preset id>, so the form's limits are
+    // already set when the tool opens.
+    const linkedId = new URLSearchParams(location.search).get('exam');
+    const linked = EXAM_PRESETS.find(e => e.id === linkedId);
+    if (linked) return linked;
     const savedId = readStored<string>('lastExam', '');
     return EXAM_PRESETS.find(e => e.id === savedId) || EXAM_PRESETS[1] || EXAM_PRESETS[0];
   });

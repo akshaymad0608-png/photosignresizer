@@ -13,8 +13,11 @@ export const EXAM_PRESETS: ExamRequirement[] = [
     id: 'upsc',
     name: 'UPSC (CSE, NDA, CDS, CAPF)',
     category: 'Central',
-    photo: { width: 350, height: 350, minKB: 20, maxKB: 300, format: 'jpg', resizeMode: 'cover' },
-    signature: { width: 350, height: 350, minKB: 20, maxKB: 300, format: 'jpg', resizeMode: 'contain' } 
+    // UPSC portal, "Instructions for Uploading the Photo & Signature" (Feb 2026):
+    // photo 20-200 KB, no pixel size given; signature 20-100 KB, 350-500 px,
+    // three signatures stacked in one image.
+    photo: { width: 600, height: 600, minKB: 20, maxKB: 200, format: 'jpg', resizeMode: 'cover' },
+    signature: { width: 500, height: 500, minKB: 20, maxKB: 100, format: 'jpg', resizeMode: 'contain' }
   },
   {
     id: 'ssc',
@@ -134,18 +137,30 @@ export const EXAM_PRESETS: ExamRequirement[] = [
 
   // --- ENTRANCE EXAMS ---
   {
+    // JEE (Main) 2027 bulletin: photo 10-200 KB, signature 10-100 KB, no pixel
+    // size. At 350x150 a clean signature encodes to about 10 KB, right on the
+    // floor, so the NTA presets use 525x225.
     id: 'jee',
-    name: 'JEE Main & Advanced',
+    name: 'JEE Main',
     category: 'Entrance',
     photo: { width: 350, height: 450, minKB: 10, maxKB: 200, format: 'jpg', resizeMode: 'cover' },
-    signature: { width: 350, height: 150, minKB: 4, maxKB: 30, format: 'jpg', resizeMode: 'contain' }
+    signature: { width: 525, height: 225, minKB: 10, maxKB: 100, format: 'jpg', resizeMode: 'contain' }
   },
   {
+    // NEET (UG) 2026 bulletin: photo 10-200 KB, signature 10-100 KB.
     id: 'neet',
-    name: 'NEET UG/PG',
+    name: 'NEET UG',
     category: 'Entrance',
     photo: { width: 350, height: 450, minKB: 10, maxKB: 200, format: 'jpg', resizeMode: 'cover' },
-    signature: { width: 350, height: 150, minKB: 4, maxKB: 30, format: 'jpg', resizeMode: 'contain' }
+    signature: { width: 525, height: 225, minKB: 10, maxKB: 100, format: 'jpg', resizeMode: 'contain' }
+  },
+  {
+    // CUET (UG) 2026 bulletin: photo 10-200 KB, signature 10-50 KB.
+    id: 'cuet',
+    name: 'CUET UG',
+    category: 'Entrance',
+    photo: { width: 350, height: 450, minKB: 10, maxKB: 200, format: 'jpg', resizeMode: 'cover' },
+    signature: { width: 525, height: 225, minKB: 10, maxKB: 50, format: 'jpg', resizeMode: 'contain' }
   },
   {
     id: 'ugc_net',
@@ -591,7 +606,7 @@ export const FAQ_DATA = [
   },
   {
     q: "Does it support UPSC specific requirements?",
-    a: "Yes, we have a dedicated preset for UPSC which adjusts dimensions to 350x350px (approx) and keeps file size between 20KB and 300KB."
+    a: "Yes. The UPSC preset makes a JPG photo between 20KB and 200KB and a signature image between 20KB and 100KB, the limits in UPSC's current upload instructions. UPSC wants three signatures, one below the other, in that single image."
   },
   {
     q: "Why is my signature looking blurry?",
@@ -611,7 +626,7 @@ export const SEO_CONTENT = {
   exams: [
     {
       title: "Resize Photo for UPSC (CSE, NDA, CDS)",
-      content: "The Union Public Service Commission (UPSC) has updated its guidelines. Photos must now be 350x350 pixels. Our tool automatically crops your photo to a square format and compresses it between 20KB and 300KB."
+      content: "UPSC asks for a JPG photo of 20KB to 200KB with your face covering about 75% of it, and one signature image of 20KB to 100KB, 350 to 500 pixels, with three signatures one below the other. The UPSC preset is set to these limits."
     },
     {
       title: "SSC Photo & Signature Compressor 20KB to 50KB",
@@ -622,8 +637,8 @@ export const SEO_CONTENT = {
       content: "Banking exams require specific file names and sizes. IBPS signatures must not be in capital letters and should be between 10KB and 20KB. Our tool handles the resizing and compression while maintaining clarity. Ideal for IBPS PO, Clerk, and SBI recruitment forms."
     },
     {
-      title: "NEET & JEE Main Photo Maker with Name and Date",
-      content: "NTA requires passport size photographs (10KB to 200KB) and postcard size photographs (10KB to 200KB) for NEET. The photograph must be taken on or after a specific date, indicating the candidate's name and date of taking the photograph. Use our 'Add Name & Date' feature to easily comply with NTA guidelines for JEE Main 2026 and NEET 2026."
+      title: "NEET, JEE Main & CUET Photo and Signature Size",
+      content: "NTA asks for a passport size photo of 10KB to 200KB on a white background, with the face filling 80% of it. The signature is 10KB to 100KB for JEE Main 2027 and NEET 2026, but only 10KB to 50KB for CUET 2026. Pick the preset for your form and the limits are applied for you."
     },
     {
       title: "State PSC & Police Exam Resizer (UPPSC, BPSC, MPSC)",
@@ -636,7 +651,7 @@ export const SEO_CONTENT = {
     "Signature Cleaner & Grayscale converter for better clarity",
     "Privacy First (No Server Uploads, 100% Client-Side)",
     "Mobile Friendly (Works on Android, iPhone, and Tablets)",
-    "Add Name & Date on Photo for SSC, NEET, and JEE",
+    "Add Name & Date on Photo for forms that ask for it",
     "Download as PDF for easy printing and record keeping"
   ]
 };
