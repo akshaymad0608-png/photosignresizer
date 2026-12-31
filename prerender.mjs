@@ -29,6 +29,15 @@ const gEnd = guidesSrc.indexOf('\n];', gStart);
 const GUIDE_GROUPS = eval(guidesSrc.slice(gStart, gEnd + 2));
 
 
+/** Reads a plain-data array out of a TS source file. */
+const readArray = (file, type) => {
+  const src = readFileSync(file, 'utf8');
+  const start = src.indexOf(`${type}[] = [`) + `${type}[] = [`.length - 1;
+  return eval(src.slice(start, src.indexOf('\n];', start) + 2));
+};
+const SMART_TOOLS = readArray('data/smartTools.ts', 'SmartTool');
+const EXAM_DATES = readArray('data/examDates.ts', 'ExamDate');
+
 /**
  * Fits a title into the 50-60 characters a result listing shows.
  *
@@ -147,6 +156,8 @@ const routes = [
     title: 'Cookie Policy — What PhotoResizer Stores Locally',
     description: 'Which cookies and local storage PhotoResizer uses, what each one is for, and how to clear them from your browser at any time.',
   },
+  // Form helpers. Each has its own copy and its own body below, so they are indexed.
+  ...SMART_TOOLS.map((t) => ({ path: t.path, title: t.title, description: t.description, keywords: t.name })),
   // One page per tool.
   ...TOOLS.map((t) => ({
     path: `/tools/${t.id}`,
@@ -202,6 +213,7 @@ const SITE_LINKS = [
   ),
   linkColumn('Pages', [
     { href: '/', label: 'Photo & signature resizer' },
+    ...SMART_TOOLS.map((t) => ({ href: t.path, label: t.name })),
     { href: '/free-image-tools', label: 'All free image tools' },
     { href: '/links', label: 'Every guide and tool' },
     { href: '/blog', label: 'Guides and articles' },
@@ -292,15 +304,15 @@ const PAGE_BODIES = {
   '/privacy': page(
     'Privacy policy',
     'The short version: your photographs and signatures are processed on your own device and are never sent to us.',
-    sec('Images you process', 'When you add a photograph or signature, the file is read by your browser and drawn into a canvas element in the page. Resizing, cropping, rotation, compression and the quality checks all run there. No copy is transmitted to our servers or to any third party, and we have no image storage of any kind. Closing the tab discards everything.') +
-      sec('What is stored on your device', 'We keep a small amount of state in your browser’s local storage so the tool remembers your preferences between visits: the interface language, the light or dark theme, the exam you last selected, and a short list of recent results shown in the history panel. This never leaves your device, and clearing your browser data removes it.') +
+    sec('Images you process', 'When you add a photograph or signature, the file is read by your browser and drawn into a canvas element in the page. Resizing, cropping, rotation, compression and the quality checks all run there. No copy is transmitted to our servers or to any third party, and we have no image storage of any kind. Closing the tab discards everything, unless you save a form kit.') +
+      sec('What is stored on your device', 'We keep a small amount of state in your browser’s local storage so the tool remembers your preferences between visits: the interface language, the light or dark theme, the exam you last selected, and a short list of recent results shown in the history panel. This never leaves your device, and clearing your browser data removes it.', 'If you press save in My form kit, your photo and signatures are also kept in this browser’s storage so you can use them again. They stay on your device. Anyone who uses the same browser can open them, so do not save a kit on a shared computer. Delete kit on that page removes them.') +
       sec('Analytics', 'We use Google Analytics to understand which exams are being used and where the tool is failing. It records page views, approximate region, device type and referring site. It does not receive your images or the contents of any form field. You can block it with any standard content blocker without affecting the tool.') +
       sec('Advertising', 'Some pages carry advertising to keep the tool free. We use Google AdSense. Google and its partners, as third-party vendors, use cookies (including the DoubleClick cookie) to serve ads based on your visits to this and other websites. You can opt out of personalised advertising in <a href="https://adssettings.google.com" rel="noopener noreferrer">Google Ads Settings</a> or at <a href="https://www.aboutads.info" rel="noopener noreferrer">aboutads.info</a>. Read how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>. We do not share any information about your images with advertisers, because your images never leave your browser.') +
       sec('Third-party links', 'The site links to official recruitment portals, notification PDFs and job listings. Those sites have their own privacy practices, and this policy does not cover them.') +
       sec('Children', 'The tool is intended for people applying to examinations and is not directed at children under 13. We do not knowingly collect personal information from them.') +
       sec('Your choices', 'Because we hold no account and no image data, there is no profile to export or delete on our side. To remove local preferences, clear site data for this domain in your browser settings. For anything else, write to hello@photoresizer.click.') +
       sec('Changes', 'If this policy changes materially, the updated date at the top of this page will change and the revised version will be posted here.'),
-    '18 July 2026',
+    '31 December 2026',
   ),
   '/terms': page(
     'Terms of use',
@@ -317,6 +329,25 @@ const PAGE_BODIES = {
     '18 July 2026',
   ),
 };
+
+const day = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const DATES_TABLE =
+  '<table><thead><tr><th>Exam</th><th>Notification or form opening</th><th>Last date</th><th>Exam date</th></tr></thead><tbody>' +
+  EXAM_DATES.map((e) => `<tr><td>${esc(e.name)}</td><td>${day(e.start)}</td><td>${day(e.end)}</td><td>${e.exam}</td></tr>`).join('') +
+  '</tbody></table>';
+
+for (const t of SMART_TOOLS) {
+  PAGE_BODIES[t.path] = page(
+    esc(t.name),
+    esc(t.intro),
+    (t.id === 'dates' ? DATES_TABLE : '') +
+      `<h2>How to use it</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` +
+      t.notes.map((x) => sec(esc(x.h), esc(x.p))).join('') +
+      `<h2>Common questions</h2>${t.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}`,
+  );
+}
 
 let n = 0;
 for (const route of routes) {

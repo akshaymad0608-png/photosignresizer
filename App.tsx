@@ -9,6 +9,11 @@ const About = React.lazy(() => import('./pages/static/About'));
 const Contact = React.lazy(() => import('./pages/static/Contact'));
 const Privacy = React.lazy(() => import('./pages/static/Privacy'));
 const Terms = React.lazy(() => import('./pages/static/Terms'));
+const FormKit = React.lazy(() => import('./pages/smart/FormKit'));
+const CertificatePdf = React.lazy(() => import('./pages/smart/CertificatePdf'));
+const TripleSignature = React.lazy(() => import('./pages/smart/TripleSignature'));
+const PhotoChecker = React.lazy(() => import('./pages/smart/PhotoChecker'));
+const ExamDates = React.lazy(() => import('./pages/smart/ExamDates'));
 const NotFound = React.lazy(() => import('./pages/static/NotFound'));
 
 /** Skeleton shown while a route chunk loads — sized to avoid layout shift. */
@@ -42,6 +47,12 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/cookies" element={<Navigate to="/privacy" replace />} />
+
+          <Route path="/my-form-kit" element={<FormKit />} />
+          <Route path="/certificate-to-pdf" element={<CertificatePdf />} />
+          <Route path="/triple-signature-maker" element={<TripleSignature />} />
+          <Route path="/photo-checker" element={<PhotoChecker />} />
+          <Route path="/exam-form-dates" element={<ExamDates />} />
 
           <Route path="/tools/:toolId" element={<ToolPage />} />
 

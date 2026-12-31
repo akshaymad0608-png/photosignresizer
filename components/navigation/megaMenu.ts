@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   Crop, Minimize2, PenLine, FileImage, QrCode, Palette, Droplets, ShieldOff,
-  Repeat, GraduationCap, BookOpen, HelpCircle, Newspaper, Building2, Mail, Scale,
+  Repeat, GraduationCap, FolderHeart, FileText, ScanSearch, CalendarDays, BookOpen, HelpCircle, Newspaper, Building2, Mail, Scale,
 } from 'lucide-react';
 
 export interface MenuItem {
@@ -51,11 +51,15 @@ export const MEGA_MENU: MenuGroup[] = [
         ],
       },
       {
-        heading: 'Documents',
+        heading: 'Form helpers',
         items: [
+          { label: 'My form kit', desc: 'Save once, use for every exam', href: '/my-form-kit', icon: FolderHeart, badge: 'New' },
+          { label: 'Certificate to PDF', desc: 'Marksheet PDF of 50 to 300 KB', href: '/certificate-to-pdf', icon: FileText, badge: 'New' },
+          { label: 'UPSC triple signature', desc: 'Three signatures in one JPG', href: '/triple-signature-maker', icon: PenLine, badge: 'New' },
+          { label: 'Photo checker', desc: 'See which forms your file fits', href: '/photo-checker', icon: ScanSearch, badge: 'New' },
+          { label: 'Form dates 2027', desc: 'Last dates with reminders', href: '/exam-form-dates', icon: CalendarDays, badge: 'New' },
           { label: 'Photo + signature sheet', desc: 'Both on one JPG', href: '/#extras', icon: FileImage },
           { label: 'Print sheet', desc: 'True-size 4x6 with cut guides', href: '/#extras', icon: FileImage },
-          { label: 'PDF export', desc: 'One PDF for upload counters', href: '/#extras', icon: FileImage },
         ],
       },
     ],

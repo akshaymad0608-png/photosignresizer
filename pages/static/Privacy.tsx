@@ -7,7 +7,7 @@ export default function Privacy() {
       path="/privacy"
       description="How PhotoResizer handles your data: images are processed in your browser and never uploaded. Read the full privacy policy."
       title="Privacy policy"
-      updated="18 July 2026"
+      updated="31 December 2026"
       intro="The short version: your photographs and signatures are processed on your own device and are never sent to us."
     >
       <h2>Images you process</h2>
@@ -15,7 +15,8 @@ export default function Privacy() {
         When you add a photograph or signature, the file is read by your browser and drawn into a
         canvas element in the page. Resizing, cropping, rotation, compression and the quality
         checks all run there. No copy is transmitted to our servers or to any third party, and we
-        have no image storage of any kind. Closing the tab discards everything.
+        have no image storage of any kind. Closing the tab discards everything, unless you save a
+        form kit.
       </p>
 
       <h2>What is stored on your device</h2>
@@ -24,6 +25,12 @@ export default function Privacy() {
         preferences between visits: the interface language, the light or dark theme, the exam you
         last selected, and a short list of recent results shown in the history panel. This never
         leaves your device, and clearing your browser data removes it.
+      </p>
+      <p>
+        If you press save in My form kit, your photo and signatures are also kept in this browser's
+        storage so you can use them again. They stay on your device. Anyone who uses the same
+        browser can open them, so do not save a kit on a shared computer. Delete kit on that page
+        removes them.
       </p>
 
       <h2>Analytics</h2>
