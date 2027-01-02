@@ -7,7 +7,7 @@
  * body, which means it must stay plain data: no imports, no function calls.
  */
 export interface SmartTool {
-  id: 'form-kit' | 'pdf' | 'triple' | 'checker' | 'dates';
+  id: 'form-kit' | 'pdf' | 'triple' | 'checker' | 'white-bg' | 'dates';
   path: string;
   name: string;
   nameHi: string;
@@ -122,6 +122,36 @@ export const SMART_TOOLS: SmartTool[] = [
       { q: 'How do I know if my photo will be accepted?', a: 'No outside tool can promise that. This page compares the KB size and format with our exam presets and looks for blur and a busy background, which are common reasons for rejection.' },
       { q: 'My photo is the right KB but the form rejects it. Why?', a: 'Check the format and the pixel size your form prints. A PNG renamed to .jpg is still a PNG, and this page shows the real format.' },
       { q: 'Does the checker change my file?', a: 'No. It only reads it.' },
+    ],
+  },
+  {
+    id: 'white-bg',
+    path: '/tools/add-white-background',
+    name: 'Add white background to photo',
+    nameHi: 'फोटो का बैकग्राउंड सफेद करें',
+    blurb: 'Replace the background of a portrait with plain white for a form.',
+    blurbHi: 'फॉर्म के लिए फोटो के पीछे सादा सफेद बैकग्राउंड लगाएं।',
+    title: 'Add White Background to Photo Free — For Exam Forms',
+    description: 'Change a photo background to plain white for exam, passport and job forms. The cut-out runs in your browser, so the photo is not uploaded. No sign-up.',
+    intro: 'Took the photo in front of a door, a curtain or a coloured wall? Add it here and get the same photo on plain white, as a JPG.',
+    steps: [
+      'Add a photo with your face and shoulders clearly visible.',
+      'Press Make background white and wait for the preview.',
+      'Zoom in on the hair, ears and shoulders. If they look right, download the JPG.',
+      'Set the size and KB for your exam in the resizer.',
+    ],
+    notes: [
+      { h: 'Which forms ask for white?', p: 'The UPSC upload instructions ask for a plain white background. So do the NTA bulletins for JEE Main 2027, NEET UG 2026, CUET UG 2026 and UGC NET December 2026. Some other boards accept any light colour, so read your own notice.' },
+      { h: 'A real white wall is still the better choice', p: 'A cut-out can trim loose hair or leave a thin coloured edge. If you have time, stand about one metre in front of a white wall, face a window, and take the photo again. The distance keeps your shadow off the wall.' },
+      { h: 'Change the background, not the face', p: 'UPSC and NTA forms also take a live photo, and UPSC compares it with the one you upload. This page does not smooth skin or change your features, and you should not do that in another app either.' },
+      { h: 'Transparent PNG files', p: 'If the picture is already cut out, the page only fills the empty part with white. This is instant and does not download the cut-out model.' },
+    ],
+    faq: [
+      { q: 'How do I make my photo background white on a phone?', a: 'Open this page in the phone browser, add the photo and press Make background white. An older phone can need a minute or more for the first photo.' },
+      { q: 'Why does the first photo take longer?', a: 'The cut-out model has to download to your browser first. Use Wi-Fi if your data is limited. After that, the browser can usually reuse it.' },
+      { q: 'Is my photo uploaded?', a: 'No. The model comes to your browser and the photo stays on your device.' },
+      { q: 'What should I do if the edges look rough?', a: 'Start from the original camera photo, not one forwarded on WhatsApp, and use one where your clothes and hair stand out from the background. A dark shirt against a dark wall is hard to cut out.' },
+      { q: 'Does this set the KB size as well?', a: 'No. It keeps the photo large so that quality is not lost twice. Use the exam photo resizer next to set the pixels and KB.' },
     ],
   },
   {

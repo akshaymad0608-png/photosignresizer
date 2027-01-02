@@ -163,11 +163,23 @@ export const EXAM_PRESETS: ExamRequirement[] = [
     signature: { width: 525, height: 225, minKB: 10, maxKB: 50, format: 'jpg', resizeMode: 'contain' }
   },
   {
+    // UGC NET December 2026 bulletin: photo 10-200 KB, signature 10-50 KB, no
+    // pixel size given. It replaces a
+    // 4-30 KB signature range that came from older cycles.
     id: 'ugc_net',
-    name: 'UGC NET / CSIR NET',
+    name: 'UGC NET',
     category: 'Entrance',
     photo: { width: 350, height: 450, minKB: 10, maxKB: 200, format: 'jpg', resizeMode: 'cover' },
-    signature: { width: 350, height: 150, minKB: 4, maxKB: 30, format: 'jpg', resizeMode: 'contain' }
+    signature: { width: 525, height: 225, minKB: 10, maxKB: 50, format: 'jpg', resizeMode: 'contain' }
+  },
+  {
+    // Not checked against a CSIR bulletin. 10-30 KB is the overlap of the two
+    // signature ranges NTA has used for NET (4-30 and 10-50 KB).
+    id: 'csir_net',
+    name: 'CSIR NET',
+    category: 'Entrance',
+    photo: { width: 350, height: 450, minKB: 10, maxKB: 200, format: 'jpg', resizeMode: 'cover' },
+    signature: { width: 525, height: 225, minKB: 10, maxKB: 30, format: 'jpg', resizeMode: 'contain' }
   },
   {
     // Was maxKB 200/photo and 150/signature, signature width:height 400:150

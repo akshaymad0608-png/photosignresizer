@@ -45,7 +45,7 @@ export const MEGA_MENU: MenuGroup[] = [
         heading: 'Utilities',
         items: [
           { label: 'Remove background', desc: 'Cut out a portrait, get a transparent PNG', href: '/tools/remove-background', icon: ShieldOff },
-          { label: 'Add white background', desc: 'Flatten transparency onto white', href: '/tools/add-white-background', icon: Droplets },
+          { label: 'Add white background', desc: 'Replace any background with white', href: '/tools/add-white-background', icon: Droplets },
           { label: 'Convert to grayscale', desc: 'Black and white, as some forms ask', href: '/tools/grayscale-converter', icon: Palette },
           { label: 'Image to PDF', desc: 'One-page PDF for upload counters', href: '/tools/image-to-pdf', icon: QrCode, badge: 'New' },
         ],

@@ -10,7 +10,7 @@ const FEATURED = [
   'image-compressor',
   'remove-background',
   'jpg-to-png',
-  'add-white-background',
+  'png-to-jpg',
   'resize-200x230',
   'signature-300x80',
   'image-to-pdf',

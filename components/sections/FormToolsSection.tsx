@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarDays, FileText, FolderHeart, PenLine, ScanSearch } from 'lucide-react';
+import { CalendarDays, Droplets, FileText, FolderHeart, PenLine, ScanSearch } from 'lucide-react';
 import { Language } from '../../types';
 import { TRANSLATIONS } from '../../constants';
 import { SMART_TOOLS } from '../../data/smartTools';
 import { datedExams, statusText } from '../../utils/examDates';
 
-const ICONS = { 'form-kit': FolderHeart, pdf: FileText, triple: PenLine, checker: ScanSearch, dates: CalendarDays };
+const ICONS = { 'form-kit': FolderHeart, pdf: FileText, triple: PenLine, checker: ScanSearch, 'white-bg': Droplets, dates: CalendarDays };
 
 export default function FormToolsSection({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang];
