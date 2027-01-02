@@ -48,6 +48,7 @@ export const GUIDE_GROUPS: GuideGroup[] = [
       { href: '/ctet-photo-signature-size.html', label: 'CTET photo & signature size' },
       { href: '/jee-main-photo-signature-size.html', label: 'JEE Main photo & signature size' },
       { href: '/cuet-photo-signature-size.html', label: 'CUET photo & signature size' },
+      { href: '/ugc-net-photo-signature-size.html', label: 'UGC NET photo & signature size' },
       { href: '/cat-photo-signature-size.html', label: 'CAT photo & signature size' },
       { href: '/bpsc-photo-signature-size.html', label: 'BPSC photo & signature size' },
     ],

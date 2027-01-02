@@ -120,16 +120,6 @@ export const TOOLS: Tool[] = [
     accept: 'image/jpeg,image/png,image/webp',
   },
   {
-    id: 'add-white-background',
-    name: 'Add White Background',
-    blurb: 'Flatten a transparent PNG onto solid white, which most exam forms require.',
-    group: 'Edit',
-    output: 'jpeg',
-    quality: 0.92,
-    background: '#ffffff',
-    accept: 'image/png,image/webp,image/jpeg',
-  },
-  {
     id: 'passport-photo',
     name: 'Passport Size Photo',
     blurb: 'Resize any photo to a standard 35x45 mm passport size at 300 DPI.',

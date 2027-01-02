@@ -23,6 +23,9 @@ PhotoResizer (https://photoresizer.click/) is a free, browser-based web app for 
 - [JEE Main Photo & Signature Size](https://photoresizer.click/jee-main-photo-signature-size.html): photo 10–200 KB, signature 10–100 KB, from the 2027 bulletin.
 - [NEET Photo & Signature Size](https://photoresizer.click/neet-photo-signature-size.html): photo 10–200 KB, signature 10–100 KB, finger impressions 10–200 KB, from the 2026 bulletin.
 - [CUET Photo & Signature Size](https://photoresizer.click/cuet-photo-signature-size.html): photo 10–200 KB, signature 10–50 KB, from the 2026 bulletin.
+- [UGC NET Photo & Signature Size](https://photoresizer.click/ugc-net-photo-signature-size.html): photo 10–200 KB, signature 10–50 KB, from the December 2026 bulletin.
+- [Resize image to 20 KB](https://photoresizer.click/resize-image-to-20kb.html), [10 KB](https://photoresizer.click/resize-image-to-10kb.html) and [200 KB](https://photoresizer.click/resize-image-to-200kb.html): the resizer on the page, with what fits at each size.
+- [Add white background to photo](https://photoresizer.click/tools/add-white-background): replaces the background of a portrait with plain white, in the browser.
 - [IBPS & SBI Photo Size](https://photoresizer.click/ibps-photo-signature-size.html): IBPS and SBI photo and signature size for PO, Clerk and RRB bank exam forms — dimensions, KB limits and format. Resize your photo and signature free online.
 - [RRB Photo & Signature Size](https://photoresizer.click/rrb-photo-signature-size.html): RRB photo and signature size for NTPC, Group D and ALP railway forms — dimensions, KB limits and JPEG format. Resize your photo and signature free online.
 
@@ -90,13 +93,15 @@ UPSC photo & signature specifications (UPSC portal upload instructions):
 URL: https://photoresizer.click/nda-cds-photo-signature-size.html
 Same UPSC limits as above. NDA (I) and CDS (I) 2027 exam: 11 April 2027.
 
-### JEE Main, NEET and CUET
+### JEE Main, NEET, CUET and UGC NET
 URL: https://photoresizer.click/jee-main-photo-signature-size.html
 URL: https://photoresizer.click/neet-photo-signature-size.html
 URL: https://photoresizer.click/cuet-photo-signature-size.html
+URL: https://photoresizer.click/ugc-net-photo-signature-size.html
 - JEE Main 2027 — Photo: 10 KB – 200 KB; Signature: 10 KB – 100 KB
 - NEET (UG) 2026 — Photo: 10 KB – 200 KB; Signature: 10 KB – 100 KB; Finger and thumb impressions: 10 KB – 200 KB
 - CUET (UG) 2026 — Photo: 10 KB – 200 KB; Signature: 10 KB – 50 KB
+- UGC NET December 2026 — Photo: 10 KB – 200 KB; Signature: 10 KB – 50 KB; live photo taken in the form
 
 ### IBPS & SBI Photo Size
 URL: https://photoresizer.click/ibps-photo-signature-size.html

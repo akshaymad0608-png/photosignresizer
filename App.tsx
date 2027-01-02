@@ -13,6 +13,7 @@ const FormKit = React.lazy(() => import('./pages/smart/FormKit'));
 const CertificatePdf = React.lazy(() => import('./pages/smart/CertificatePdf'));
 const TripleSignature = React.lazy(() => import('./pages/smart/TripleSignature'));
 const PhotoChecker = React.lazy(() => import('./pages/smart/PhotoChecker'));
+const WhiteBackground = React.lazy(() => import('./pages/smart/WhiteBackground'));
 const ExamDates = React.lazy(() => import('./pages/smart/ExamDates'));
 const NotFound = React.lazy(() => import('./pages/static/NotFound'));
 
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/photo-checker" element={<PhotoChecker />} />
           <Route path="/exam-form-dates" element={<ExamDates />} />
 
+          <Route path="/tools/add-white-background" element={<WhiteBackground />} />
           <Route path="/tools/:toolId" element={<ToolPage />} />
 
           <Route path="*" element={<NotFound />} />
